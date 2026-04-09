@@ -1,0 +1,391 @@
+/* ============================================================
+   DECACHESS — Stylesheet
+   Theme: Dark luxury with golden accents, editorial feel
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap');
+
+/* ── Variables ── */
+:root {
+  --bg:           #0e0c0a;
+  --surface:      #181410;
+  --panel-bg:     #131110;
+  --border:       #2e2820;
+  --gold:         #c8992a;
+  --gold-light:   #e5b84a;
+  --gold-dim:     #7a5c18;
+  --cream:        #f0e8d5;
+  --muted:        #6b6055;
+
+  --light-sq:     #d4b896;
+  --dark-sq:      #7a5230;
+  --sq-hover:     rgba(200,153,42,0.35);
+  --sq-selected:  rgba(200,153,42,0.6);
+  --sq-legal:     rgba(200,153,42,0.22);
+  --sq-legal-cap: rgba(220,60,40,0.45);
+  --sq-check:     rgba(220,40,40,0.65);
+  --sq-last:      rgba(200,153,42,0.28);
+
+  --white-piece:  #f5efe4;
+  --black-piece:  #1a1410;
+
+  --radius:       4px;
+  --sq:           clamp(44px, 7vmin, 66px);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--cream); font-family: 'Crimson Pro', serif; }
+
+/* ── App Layout ── */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0 1rem 2rem;
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.header-inner h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+  line-height: 1;
+}
+.header-inner h1 span { color: var(--gold); }
+.subtitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.controls button {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-light);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.controls button:hover {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--cream);
+}
+
+/* ── Main ── */
+main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+/* ── Panels ── */
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.panel h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+/* ── Captured Pieces ── */
+.captured-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 30px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ── Move Log ── */
+.move-log {
+  font-size: 0.78rem;
+  color: var(--muted);
+  max-height: 240px;
+  overflow-y: auto;
+  line-height: 1.7;
+  font-family: 'Crimson Pro', serif;
+}
+.move-log::-webkit-scrollbar { width: 4px; }
+.move-log::-webkit-scrollbar-track { background: transparent; }
+.move-log::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.move-log .log-entry { display: flex; gap: 0.5rem; }
+.move-log .log-num { color: var(--gold-dim); min-width: 1.6rem; }
+.move-log .log-w { color: var(--cream); min-width: 5rem; }
+.move-log .log-b { color: var(--muted); }
+
+/* ── Piece Legend ── */
+.legend-list { display: flex; flex-direction: column; gap: 0.3rem; }
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.legend-glyph { font-size: 1.1rem; width: 1.5rem; text-align: center; }
+.legend-name { color: var(--cream); font-weight: 300; }
+
+/* ── Board Wrapper ── */
+.board-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* ── Status Bar ── */
+.status-bar {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-light);
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.45rem 1.5rem;
+  text-align: center;
+  min-width: 260px;
+  transition: color 0.2s;
+}
+.status-bar.check { color: #e84040; }
+
+/* ── Board Container (ranks + files) ── */
+.board-container {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, var(--sq));
+  grid-template-rows: repeat(10, var(--sq));
+  border: 2px solid var(--gold-dim);
+  box-shadow: 0 0 40px rgba(200,153,42,0.12), 0 8px 40px rgba(0,0,0,0.7);
+  position: relative;
+}
+
+/* ── Squares ── */
+.sq {
+  width: var(--sq);
+  height: var(--sq);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: default;
+  transition: background 0.1s;
+  user-select: none;
+}
+.sq.light { background: var(--light-sq); }
+.sq.dark  { background: var(--dark-sq);  }
+
+.sq.last-move { background: var(--sq-last) !important; }
+.sq.legal-move::after {
+  content: '';
+  position: absolute;
+  width: 32%;
+  height: 32%;
+  background: var(--sq-legal);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sq.legal-capture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(220,60,40,0.55);
+  pointer-events: none;
+}
+.sq.selected { background: var(--sq-selected) !important; }
+.sq.in-check { background: var(--sq-check) !important; }
+.sq.hover-hint:hover { background: var(--sq-hover) !important; cursor: pointer; }
+
+/* ── Coordinate Labels ── */
+.sq .coord-rank,
+.sq .coord-file {
+  position: absolute;
+  font-family: 'Cinzel', serif;
+  font-size: 0.5rem;
+  color: rgba(0,0,0,0.35);
+  line-height: 1;
+  pointer-events: none;
+}
+.sq.light .coord-rank,
+.sq.light .coord-file { color: rgba(0,0,0,0.3); }
+.sq.dark  .coord-rank,
+.sq.dark  .coord-file  { color: rgba(255,255,255,0.2); }
+.sq .coord-rank { bottom: 2px; left: 3px; }
+.sq .coord-file { bottom: 2px; right: 3px; }
+
+/* ── Pieces ── */
+.piece {
+  font-size: calc(var(--sq) * 0.72);
+  line-height: 1;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.1s;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+  user-select: none;
+}
+.piece:hover { transform: scale(1.1); }
+.piece.white { filter: drop-shadow(0 0 3px rgba(255,255,255,0.4)) drop-shadow(0 1px 3px rgba(0,0,0,0.7)); }
+.piece.black { filter: drop-shadow(0 0 2px rgba(0,0,0,0.8)) drop-shadow(0 1px 3px rgba(0,0,0,0.6)); }
+
+/* ── Modals ── */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(3px);
+}
+.modal.hidden { display: none; }
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  max-width: 520px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+}
+.modal-box h2 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+.modal-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
+.modal-close {
+  position: absolute;
+  top: 0.8rem; right: 0.8rem;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.modal-close:hover { color: var(--cream); }
+
+/* ── Rules Modal ── */
+.rules-box h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 1.2rem 0 0.4rem;
+}
+.rules-box ul { padding-left: 1.2rem; }
+.rules-box li { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+.rules-box li strong { color: var(--cream); }
+
+/* ── Promotion Modal ── */
+.promotion-choices {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.promo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-family: 'Cinzel', serif;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.promo-btn:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(200,153,42,0.08); }
+.promo-btn .promo-glyph { font-size: 2rem; }
+
+/* ── Game Over ── */
+.game-over-box { text-align: center; }
+.game-over-box h2 { font-size: 2rem; }
+.game-over-box p { font-size: 1rem; margin: 0.5rem 0 1.5rem; }
+#btn-play-again {
+  font-family: 'Cinzel', serif;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  padding: 0.6rem 2rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  transition: background 0.15s;
+}
+#btn-play-again:hover { background: var(--gold); }
+
+/* ── Scrollbar for rules ── */
+.rules-box::-webkit-scrollbar { width: 4px; }
+.rules-box::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .panel { width: 160px; }
+}
+@media (max-width: 700px) {
+  main { flex-direction: column; align-items: center; }
+  .panel { width: 100%; max-width: calc(10 * var(--sq)); flex-direction: row; flex-wrap: wrap; }
+  .panel .captured-section,
+  .panel .move-log-section,
+  .panel .piece-legend { flex: 1; min-width: 140px; }
+  :root { --sq: clamp(32px, 9vw, 52px); }
+}

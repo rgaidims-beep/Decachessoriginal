@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decachess — 10×10 Chess</title>
+  <link rel="stylesheet" href="decachess.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-inner">
+        <h1>DECA<span>CHESS</span></h1>
+        <p class="subtitle">10×10 Strategic Chess Variant</p>
+      </div>
+      <div class="controls">
+        <button id="btn-new-game">New Game</button>
+        <button id="btn-flip">Flip Board</button>
+        <button id="btn-rules">Rules</button>
+      </div>
+    </header>
+
+    <main>
+      <aside class="panel panel-left">
+        <div class="captured-section">
+          <h3>Captured by White</h3>
+          <div id="captured-white" class="captured-pieces"></div>
+        </div>
+        <div class="move-log-section">
+          <h3>Move Log</h3>
+          <div id="move-log" class="move-log"></div>
+        </div>
+      </aside>
+
+      <div class="board-wrapper">
+        <div id="status-bar" class="status-bar">White's Turn</div>
+        <div class="board-container">
+          <div id="board" class="board"></div>
+        </div>
+      </div>
+
+      <aside class="panel panel-right">
+        <div class="captured-section">
+          <h3>Captured by Black</h3>
+          <div id="captured-black" class="captured-pieces"></div>
+        </div>
+        <div class="piece-legend">
+          <h3>Piece Guide</h3>
+          <div class="legend-list" id="legend"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Promotion Modal -->
+    <div id="promotion-modal" class="modal hidden">
+      <div class="modal-box">
+        <h2>Promote Pawn</h2>
+        <p>Choose a piece:</p>
+        <div id="promotion-choices" class="promotion-choices"></div>
+      </div>
+    </div>
+
+    <!-- Rules Modal -->
+    <div id="rules-modal" class="modal hidden">
+      <div class="modal-box rules-box">
+        <button class="modal-close" id="close-rules">✕</button>
+        <h2>Decachess Rules</h2>
+        <div class="rules-content">
+          <h3>Board</h3>
+          <p>10×10 board, files a–j, ranks 1–10.</p>
+
+          <h3>Pieces &amp; Movement</h3>
+          <ul>
+            <li><strong>King (K)</strong> — 1 square any direction. Checkmate wins.</li>
+            <li><strong>Queen (Q)</strong> — Any number of squares any direction.</li>
+            <li><strong>Rook (R)</strong> — Horizontal &amp; vertical, any number.</li>
+            <li><strong>Knight (N)</strong> — Standard L-shape jump.</li>
+            <li><strong>Pawn (P)</strong> — 1 square forward; first move up to 3 squares. En passant applies.</li>
+            <li><strong>Wizard (W)</strong> — Bishop moves OR Knight moves (combined).</li>
+            <li><strong>Dragon (D)</strong> — Rook up to 3 squares; can jump one piece.</li>
+            <li><strong>Champion (C)</strong> — 1–2 squares any direction.</li>
+            <li><strong>Archer (A)</strong> — Moves 1 square any direction; can <em>capture</em> 2 squares away in straight lines (ranged).</li>
+            <li><strong>Portal (O)</strong> — Moves 1 square any direction; can swap with any friendly piece within 3 squares (except King).</li>
+          </ul>
+
+          <h3>Special Rules</h3>
+          <ul>
+            <li>Portal cannot swap the King or enemy pieces.</li>
+            <li>Archer ranged capture: straight lines only, max 2 squares.</li>
+            <li>Dragon jump: max 1 piece jumped.</li>
+            <li>Pawn triple move: only once per pawn per game.</li>
+          </ul>
+
+          <h3>Pawn Promotion</h3>
+          <p>Promote to Queen, Wizard, Dragon, Champion, or Archer. Cannot promote to Portal or King.</p>
+
+          <h3>Castling</h3>
+          <p>King can castle with Rook or Dragon (same rules as standard chess).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Check/Checkmate overlay -->
+    <div id="game-over-modal" class="modal hidden">
+      <div class="modal-box game-over-box">
+        <h2 id="game-over-title">Checkmate!</h2>
+        <p id="game-over-msg"></p>
+        <button id="btn-play-again">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="decachess.js"></script>
+</body>
+</html>
